@@ -316,3 +316,44 @@ pyramid <- function(data, age_col, sex_col, count_col,
          subtitle = "line: single years; grey steps: reported group divided by 5") +
     .dem_theme()
 }
+
+
+# Timing of childbearing: the schedule, with its mean and median marked.
+.plot_childbearing <- function(tbl, mean_age, median_age) {
+  d <- data.frame(x = tbl$age + tbl$n / 2, y = tbl$asfr)
+  marks <- data.frame(x = c(mean_age, median_age),
+                      series = c("Mean", "Median"))
+  ggplot(d, aes(x = x, y = y)) +
+    geom_line(colour = .dem_male) +
+    geom_point(colour = .dem_male) +
+    ggplot2::geom_vline(data = marks,
+                        aes(xintercept = x, linetype = series),
+                        colour = "grey35") +
+    ggplot2::scale_linetype_manual(values = c(Mean = "solid",
+                                              Median = "dashed")) +
+    .y_from_zero() +
+    labs(x = "Age of mother", y = "Births per woman per year",
+         linetype = NULL, title = "Age-specific fertility",
+         subtitle = sprintf("mean age at childbearing %.1f, median %.1f",
+                            mean_age, median_age)) +
+    .dem_theme()
+}
+
+# Parity progression: the ratio from each parity to the next, one line per
+# group of women.
+.plot_ppr <- function(tbl) {
+  tbl <- tbl[!is.na(tbl$ppr), ]
+  grp <- if (is.null(tbl$group)) rep("All women", nrow(tbl)) else tbl$group
+  d <- data.frame(x = tbl$parity, y = tbl$ppr, series = grp)
+  p <- ggplot(d, aes(x = x, y = y, colour = series, group = series)) +
+    geom_line() +
+    geom_point(size = 1.8)
+  if (length(unique(grp)) == 1) {
+    p <- p + scale_colour_manual(values = .dem_male, guide = "none")
+  }
+  p + scale_y_continuous(limits = c(0, 1), expand = expansion(mult = c(0, 0.02))) +
+    ggplot2::scale_x_continuous(breaks = unique(d$x)) +
+    labs(x = "From parity", y = "Proportion going on to the next birth",
+         colour = NULL, title = "Parity progression ratios") +
+    .dem_theme()
+}

@@ -26,6 +26,40 @@ dem.cdr(sweden88, type = "CDR", population_col = "population",
         deaths_col = "deaths", graph = FALSE)$results$CDR
 
 
+## ----timing-----------------------------------------------------------------------------
+cb <- childbearing_age(bangladesh, age = "age", births = "live_births",
+                       women = "women", graph = FALSE)
+c(mean = cb$mean_age, median = cb$median_age, sd = cb$sd)
+
+
+## ----ppr--------------------------------------------------------------------------------
+w4549 <- data.frame(
+  parity = c(0:9, "10+"),
+  women  = c(520, 610, 840, 1100, 1290, 1310, 1180, 950, 690, 430, 380)
+)
+pp <- parity_progression(w4549, parity = "parity", women = "women",
+                         graph = FALSE)
+round(pp$table$ppr, 3)
+
+
+## ----cwr--------------------------------------------------------------------------------
+wide <- reshape(ghpop2021, idvar = "Age", timevar = "Sex", direction = "wide")
+child_woman_ratio(wide, age_col = "Age",
+                  children_col = c("Population.Male", "Population.Female"),
+                  women_col = "Population.Female")$ratio
+
+
+## ----coale------------------------------------------------------------------------------
+pre <- data.frame(
+  age     = c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"),
+  women   = c(52000, 47000, 43000, 38000, 33000, 28000, 24000),
+  married = c(9000, 27000, 34000, 33000, 29000, 24000, 20000)
+)
+ci <- coale_indices(pre, age = "age", women = "women", married = "married",
+                    total_births = 49500, marital_births = 47400)
+round(c(If = ci$If, Ig = ci$Ig, Ih = ci$Ih, Im = ci$Im), 3)
+
+
 ## ----lt---------------------------------------------------------------------------------
 lt <- lifetable(gphc2010, age = "Age", pop = "Pop", Dx = "Deaths",
                 graph = FALSE)
@@ -232,6 +266,11 @@ cal <- calibrate_regions(region2000,
         national = national, year_col = "year", total_col = "total",
         deviation = 0.08, num_samples = 500, graph = FALSE)
 cal$check
+
+
+## ----agestructure-----------------------------------------------------------------------
+both <- aggregate(Population ~ Age, data = ghpop2021, FUN = sum)
+age_structure(both, age_col = "Age", pop_col = "Population")
 
 
 ## ----quality----------------------------------------------------------------------------

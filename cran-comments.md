@@ -30,7 +30,10 @@ the completeness of death registration (`ggb()`, `seg()`, `ggb_seg()`),
 indirect adult mortality from maternal orphanhood (`orphanhood()`), and the
 smoothing of age distributions affected by misreporting (`smooth_ages()`,
 `smooth_single_ages()`) and their graduation into single years of age
-(`graduate()`).
+(`graduate()`). Further fertility measures cover the timing of childbearing
+(`childbearing_age()`), parity progression (`parity_progression()`), the
+child-woman ratio and Coale's indices, and `age_structure()` summarises an age
+distribution by its mean and median age and dependency ratios.
 Where a method has a published worked example the test suite reproduces it,
 including from United Nations *Manual X*, Preston, Heuveline and Guillot
 (2001), and Kpedekpo (1982).

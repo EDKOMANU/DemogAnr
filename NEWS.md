@@ -110,6 +110,40 @@
   usual pairing leaves 4 per cent. The POP1SM default and alternative weight
   tables are reproduced to the published digits.
 
+### Fertility and age structure
+
+* `childbearing_age()` gives the mean, median and standard deviation of the
+  age at childbearing from an age-specific fertility schedule (or from births
+  and women). Births are spread evenly within each age group, consistently
+  for all three: the median is interpolated on that basis, and the standard
+  deviation includes the spread within groups that a midpoint-only formula
+  leaves out. Given first-birth rates it gives the mean and median age at
+  first birth.
+* `parity_progression()` computes parity progression ratios from the
+  distribution of women by children ever born, for one group of women or
+  several, together with the mean parity and the proportion childless. An
+  open top parity such as "10+" is handled: the ratios below it are
+  unaffected, and the mean parity is reported as a lower bound unless the
+  mean of the open category is supplied.
+* `child_woman_ratio()` computes children aged 0-4 per 1,000 women aged
+  15-49, from single years or age groups.
+* `coale_indices()` computes the Princeton indices If, Ig, Ih and Im against
+  the Hutterite marital fertility schedule, or a schedule supplied.
+* `age_structure()` gives the mean and median age of a population and the
+  youth, old-age and total dependency ratios, from single years or age
+  groups.
+
+  As with the smoothing methods, there is no published numerical example to
+  reproduce, so these are checked against what each must satisfy. Known
+  progression ratios are recovered exactly from a constructed cohort, and the
+  ratios multiply out to the mean parity; closing the distribution at an open
+  parity leaves every lower ratio unchanged. The timing measures agree with
+  numerical integration of the schedule, and the mean age agrees with the one
+  `reproduction()` computes independently when survival is flat. Coale's
+  indices satisfy If = Ig Im + Ih (1 - Im) exactly, and a married Hutterite
+  population scores one. The child-woman and dependency ratios are the same
+  whether the ages are single years or five-year groups.
+
 ### Documentation
 
 * The vignette now covers the indirect estimation pipeline end to end: child
@@ -119,7 +153,8 @@
   `orphanhood()`, and a section on assessing the completeness of death
   registration with `ggb()`, `seg()` and `ggb_seg()`. Its data-quality
   section now takes an age distribution from diagnosis through smoothing to
-  single years of age.
+  single years of age, and the timing and structure of fertility and the
+  summary of age structure have their own examples.
 
 ## Renamed, with the old names kept working
 

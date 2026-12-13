@@ -34,7 +34,14 @@ test_that("every print() method leaves the graphics device alone", {
     smooth_ages(data.frame(a = seq(0, 45, 5), p = seq(1000, 550, -50)),
                 "a", "p", open_ended = FALSE),
     graduate(data.frame(a = seq(0, 45, 5), p = seq(1000, 550, -50)),
-             "a", "p", open_ended = FALSE)
+             "a", "p", open_ended = FALSE),
+    childbearing_age(data.frame(a = seq(15, 45, 5),
+                                f = c(0.1, 0.2, 0.2, 0.15, 0.1, 0.05, 0.01)),
+                     "a", asfr = "f"),
+    parity_progression(data.frame(p = 0:4, w = c(10, 20, 30, 20, 10)),
+                       "p", "w"),
+    age_structure(aggregate(Population ~ Age, data = ghpop2021, FUN = sum),
+                  "Age", "Population")
   )
   before <- length(grDevices::dev.list())
   for (o in objs) invisible(capture.output(print(o)))

@@ -8,15 +8,45 @@
 # --- Shared input handling ----------------------------------------------------
 
 # Lower bounds of the age groups, from numbers or from labels such as "0-4",
-# "15-19", "65+" or "80 and over".
-.age_lower <- function(x) {
+# "15-19", "65+" or "80 and over". Also reads parities such as "10+".
+.age_lower <- function(x, what = "an age") {
   if (is.numeric(x)) return(as.numeric(x))
   lab <- trimws(as.character(x))
   lo <- suppressWarnings(as.numeric(sub("^([0-9]+).*$", "\\1", lab)))
   if (anyNA(lo)) {
-    stop("Could not read an age from the label '", lab[is.na(lo)][1], "'.")
+    stop("Could not read ", what, " from the label '", lab[is.na(lo)][1], "'.")
   }
   lo
+}
+
+# Lower and upper bounds, in completed years, of age groups given as numbers
+# or labels. A label such as "15-19" gives both bounds. Otherwise a group ends
+# one year before the next begins, and the last group is taken to be as wide
+# as the one before it, unless open_ended says it has no upper bound.
+.age_intervals <- function(x, open_ended) {
+  lower <- .age_lower(x)
+  if (anyNA(lower)) stop("Ages must not be missing.")
+  if (is.unsorted(lower, strictly = TRUE)) {
+    stop("Age groups must be in strictly increasing order of age.")
+  }
+  k <- length(lower)
+  last_width <- if (k > 1) lower[k] - lower[k - 1] else 1
+  upper <- c(lower[-1] - 1, lower[k] + last_width - 1)
+  if (!is.numeric(x)) {
+    lab <- trimws(as.character(x))
+    closed <- grepl("^[0-9]+\\s*-\\s*[0-9]+", lab)
+    hi <- suppressWarnings(as.numeric(sub("^[0-9]+\\s*-\\s*([0-9]+).*$",
+                                          "\\1", lab)))
+    upper[closed] <- hi[closed]
+  }
+  if (open_ended) upper[k] <- Inf
+  gap <- which(upper[-k] + 1 != lower[-1])
+  if (length(gap) > 0) {
+    stop("Age groups must be contiguous, but the group starting at ",
+         lower[gap[1]], " ends at ", upper[gap[1]], " and the next starts at ",
+         lower[gap[1] + 1], ".")
+  }
+  list(lower = lower, upper = upper)
 }
 
 # Labels for printing: "10-14" for a closed group of width n, "80+" for the
