@@ -11,19 +11,19 @@ Description: Tool for demographic modeling and analysis, combining stochastic
     Karup-King multipliers, fitting Brass relational logit models, calculating
     fertility and mortality metrics, including the timing of childbearing,
     parity progression ratios, Coale's indices, Bongaarts' proximate
-    determinants, the tempo-adjusted total fertility rate and the El-Badry
-    correction for parity not stated, summarizing age structure, building
-    complete and abridged life tables with model-based separation factors,
-    estimating child mortality indirectly from children ever born and
-    surviving (Brass-Trussell method), completing those estimates with the
-    Coale-Demeny and United Nations model life table systems, assessing the
-    completeness of death registration by the death distribution methods,
-    decomposing and standardizing rates, and performing hierarchical
-    subnational population projections. Relational life table estimation and
-    interpolation methods are described in Brass (1975) "Methods for
-    Estimating Fertility and Mortality from Limited and Defective Data",
-    Preston et al. (2001, ISBN:978-0631226161) "Demography: Measuring and
-    Modeling Population Processes", Siegel and Swanson (2004,
+    determinants, the tempo-adjusted total fertility rate, the El-Badry
+    correction for parity not stated and Rele's method, summarizing age
+    structure, building complete and abridged life tables with model-based
+    separation factors, estimating child mortality indirectly from children
+    ever born and surviving (Brass-Trussell method), completing those
+    estimates with the Coale-Demeny and United Nations model life table
+    systems, assessing the completeness of death registration by the death
+    distribution methods, decomposing and standardizing rates, and performing
+    hierarchical subnational population projections. Relational life table
+    estimation and interpolation methods are described in Brass (1975)
+    "Methods for Estimating Fertility and Mortality from Limited and Defective
+    Data", Preston et al. (2001, ISBN:978-0631226161) "Demography: Measuring
+    and Modeling Population Processes", Siegel and Swanson (2004,
     ISBN:978-0126419559) "The Methods and Materials of Demography", and
     Raftery et al. (2012) "Bayesian probabilistic population projections for
     all countries" <doi:10.1073/pnas.1211452109>.

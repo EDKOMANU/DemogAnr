@@ -420,3 +420,23 @@ pyramid <- function(data, age_col, sex_col, count_col,
          subtitle = sprintf("NS = %.4f + %.4f Z", alpha, beta)) +
     .dem_theme()
 }
+
+# Rele: the GRR of stable populations against their child-woman ratio, nearly
+# a straight line, with the observed ratio and its estimate marked.
+.plot_rele <- function(res) {
+  d <- data.frame(x = res$curve$ratio * res$per, y = res$curve$GRR)
+  pt <- data.frame(x = res$observed * res$per, y = res$GRR)
+  ggplot(d, aes(x = x, y = y)) +
+    geom_line(colour = "grey55") +
+    geom_point(colour = "grey55", size = 1.5) +
+    geom_point(data = pt, colour = .dem_male, size = 3) +
+    ggplot2::geom_vline(xintercept = pt$x, linetype = 2, colour = .dem_male) +
+    labs(x = sprintf("Children %g-%g per %s women %g-%g", res$children[1],
+                     res$children[2], format(res$per, big.mark = ","),
+                     res$women[1], res$women[2]),
+         y = "Gross reproduction rate",
+         title = "Rele's method",
+         subtitle = sprintf("stable populations at female e0 = %.1f; estimate GRR %.2f, TFR %.2f",
+                            res$e0, res$GRR, res$TFR)) +
+    .dem_theme()
+}

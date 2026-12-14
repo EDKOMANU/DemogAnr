@@ -115,9 +115,30 @@ recent fertility from a census age-sex distribution alone. For Ghana in 2021:
 
 ```{r cwr}
 wide <- reshape(ghpop2021, idvar = "Age", timevar = "Sex", direction = "wide")
-child_woman_ratio(wide, age_col = "Age",
-                  children_col = c("Population.Male", "Population.Female"),
-                  women_col = "Population.Female")$ratio
+cw <- child_woman_ratio(wide, age_col = "Age",
+                        children_col = c("Population.Male", "Population.Female"),
+                        women_col = "Population.Female")
+cw$ratio
+```
+
+Rele's method turns the ratio into a fertility rate by allowing for the
+children who died: it finds the gross reproduction rate whose stable
+population, under a given female life table, has the observed ratio. With
+female life expectancy at 66 years:
+
+```{r rele}
+r0 <- rele(cw, e0 = 66, graph = FALSE)
+c(GRR = r0$GRR, TFR = r0$TFR)
+```
+
+The same calculation on children aged 5-9 per woman aged 20-54 refers to
+fertility about 5 to 10 years before the census:
+
+```{r rele5}
+cw5 <- child_woman_ratio(wide, "Age", c("Population.Male", "Population.Female"),
+                         "Population.Female", child_ages = c(5, 9),
+                         women_ages = c(20, 54))
+rele(cw5, e0 = 66, graph = FALSE)$TFR
 ```
 
 `coale_indices()` computes the indices of the Princeton European Fertility

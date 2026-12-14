@@ -66,3 +66,7 @@ Shryock, H. S., & Siegel, J. S. (1976). \emph{The Methods and Materials of Demog
 
 Siegel, J. S., & Swanson, D. A. (Eds.). (2004). \emph{The Methods and Materials of Demography} (2nd ed.). San Diego: Elsevier Academic Press. (Chapter 16.)
 }
+\seealso{
+\code{\link[=rele]{rele()}}, which converts the ratio into a TFR by allowing for
+child mortality.
+}

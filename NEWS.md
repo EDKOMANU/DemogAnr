@@ -161,6 +161,15 @@
   proportion not stated to the proportion childless across age groups,
   optionally to selected age groups, and attaches the diagnostic plot that
   shows whether the line fits.
+* `rele()` estimates the GRR and TFR from the child-woman ratio by Rele's
+  stable-population method, allowing for the children who died. Rather than
+  interpolating Rele's 1967 table of coefficients, it solves exactly for the
+  GRR whose stable population, under the female life table given (or a
+  model life table at a chosen e0), reproduces the observed ratio; the
+  straight line his table records is returned alongside for that life
+  table. The ratios of children 5-9 to women 20-54 and 10-14 to 25-59 give
+  fertility 5-10 and 10-15 years before the census. On Ghana's 2021 census
+  the three give TFRs of 3.3, 3.8 and 4.0, a decline towards the census.
 
   As with the smoothing methods, there is no published numerical example to
   reproduce, so these are checked against what each must satisfy. Known
@@ -179,7 +188,9 @@
   fertility of a population built to postpone (or advance) each birth
   order at a steady pace, and the El-Badry correction recovers exactly the
   true proportion childless and mean parity of a census built with the
-  recording error it assumes.
+  recording error it assumes. `rele()` recovers exactly the GRR, and the
+  growth rate, of a stable population built by `stable_population()`,
+  which solves Lotka's equation by a different method.
 
 ### Documentation
 

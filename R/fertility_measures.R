@@ -383,6 +383,8 @@ plot.dem_ppr <- function(x, ...) {
 #'
 #' Siegel, J. S., & Swanson, D. A. (Eds.). (2004). \emph{The Methods and Materials of Demography} (2nd ed.). San Diego: Elsevier Academic Press. (Chapter 16.)
 #'
+#' @seealso [rele()], which converts the ratio into a TFR by allowing for
+#'   child mortality.
 #' @export
 child_woman_ratio <- function(data, age_col, children_col, women_col,
                               child_ages = c(0, 4), women_ages = c(15, 49),

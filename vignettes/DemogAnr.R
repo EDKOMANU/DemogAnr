@@ -44,9 +44,22 @@ round(pp$table$ppr, 3)
 
 ## ----cwr--------------------------------------------------------------------------------
 wide <- reshape(ghpop2021, idvar = "Age", timevar = "Sex", direction = "wide")
-child_woman_ratio(wide, age_col = "Age",
-                  children_col = c("Population.Male", "Population.Female"),
-                  women_col = "Population.Female")$ratio
+cw <- child_woman_ratio(wide, age_col = "Age",
+                        children_col = c("Population.Male", "Population.Female"),
+                        women_col = "Population.Female")
+cw$ratio
+
+
+## ----rele-------------------------------------------------------------------------------
+r0 <- rele(cw, e0 = 66, graph = FALSE)
+c(GRR = r0$GRR, TFR = r0$TFR)
+
+
+## ----rele5------------------------------------------------------------------------------
+cw5 <- child_woman_ratio(wide, "Age", c("Population.Male", "Population.Female"),
+                         "Population.Female", child_ages = c(5, 9),
+                         women_ages = c(20, 54))
+rele(cw5, e0 = 66, graph = FALSE)$TFR
 
 
 ## ----coale------------------------------------------------------------------------------

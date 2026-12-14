@@ -45,7 +45,8 @@ test_that("every print() method leaves the graphics device alone", {
     proximate_determinants(tfr = 4.1, tmfr = 6.3, contraception = 0.3,
                            effectiveness = 0.85, breastfeeding = 18),
     el_badry(data.frame(a = c(15, 20, 25), w = 100, z = c(60, 30, 10),
-                        ns = c(20, 10, 5)), "a", "w", "z", "ns")
+                        ns = c(20, 10, 5)), "a", "w", "z", "ns"),
+    rele(458.8, e0 = 66)
   )
   before <- length(grDevices::dev.list())
   for (o in objs) invisible(capture.output(print(o)))

@@ -54,7 +54,7 @@ Methods for which the literature supplies a construction rather than numbers are
 
 Where neither a published example nor a closed identity exists, verification uses a synthetic population whose true value is known by construction. The death distribution methods are tested against a stable population obtained by integrating a Siler mortality schedule on a fine age grid, from which a known fraction of deaths is withheld to simulate incomplete registration; growth balance, extinct generations and the combined procedure each recover the withheld fraction to within one per cent for completeness between 0.3 and 1.0. Likewise, the Carrier-Farrag formula [@carrier1959] exactly undoes misreporting within the ten-year groups of a geometric population.
 
-All 48 exported functions are covered by the test suite, which comprises more than 900 assertions and runs on each commit against macOS, Windows and Linux across four versions of R, including the oldest the package declares.
+All 49 exported functions are covered by the test suite, which comprises more than 900 assertions and runs on each commit against macOS, Windows and Linux across four versions of R, including the oldest the package declares.
 
 # Research impact statement
 

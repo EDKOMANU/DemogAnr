@@ -34,7 +34,8 @@ smoothing of age distributions affected by misreporting (`smooth_ages()`,
 (`childbearing_age()`), parity progression (`parity_progression()`), the
 child-woman ratio, Coale's indices, Bongaarts' proximate determinants
 (`proximate_determinants()`), the tempo-adjusted TFR (`tempo_adjusted_tfr()`)
-and the El-Badry correction for parity not stated (`el_badry()`), and `age_structure()` summarises an age
+the El-Badry correction for parity not stated (`el_badry()`) and Rele's
+method for fertility from the child-woman ratio (`rele()`), and `age_structure()` summarises an age
 distribution by its mean and median age and dependency ratios.
 Where a method has a published worked example the test suite reproduces it,
 including from United Nations *Manual X*, Preston, Heuveline and Guillot
