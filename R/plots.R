@@ -380,3 +380,43 @@ pyramid <- function(data, age_col, sex_col, count_col,
          subtitle = "each bar is the one before it times the index shown") +
     .dem_theme()
 }
+
+# Tempo adjustment: the observed TFR and the TFR with the timing distortion
+# removed, by year.
+.plot_tempo <- function(summ) {
+  d <- rbind(data.frame(x = summ$year, y = summ$TFR, series = "Observed TFR"),
+             data.frame(x = summ$year, y = summ$adjusted,
+                        series = "Tempo-adjusted TFR"))
+  d <- d[!is.na(d$y), ]
+  ggplot(d, aes(x = x, y = y, colour = series)) +
+    geom_line() +
+    geom_point(size = 1.8) +
+    scale_colour_manual(values = c(`Observed TFR` = "grey55",
+                                   `Tempo-adjusted TFR` = .dem_male)) +
+    .y_from_zero() +
+    labs(x = "Year", y = "Births per woman", colour = NULL,
+         title = "Observed and tempo-adjusted total fertility") +
+    .dem_theme()
+}
+
+# El-Badry diagnostic: the proportion not stated against the proportion
+# childless, with the fitted line. The correction rests on the points lying
+# on it.
+.plot_el_badry <- function(tbl, alpha, beta) {
+  d <- data.frame(x = tbl$Z, y = tbl$NS, label = tbl$label,
+                  used = ifelse(tbl$used, "fitted", "excluded"))
+  guide <- if (all(tbl$used)) "none" else "legend"
+  ggplot(d, aes(x = x, y = y)) +
+    ggplot2::geom_abline(intercept = alpha, slope = beta, colour = .dem_male,
+                         linewidth = 0.6) +
+    geom_point(aes(colour = used), size = 2) +
+    ggplot2::geom_text(aes(label = label), vjust = -0.8, size = 3,
+                       colour = "grey30") +
+    scale_colour_manual(values = c(fitted = .dem_male, excluded = "grey65"),
+                        guide = guide) +
+    labs(x = "Proportion reported childless, Z",
+         y = "Proportion with parity not stated, NS", colour = NULL,
+         title = "El-Badry correction",
+         subtitle = sprintf("NS = %.4f + %.4f Z", alpha, beta)) +
+    .dem_theme()
+}

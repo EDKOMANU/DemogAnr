@@ -72,7 +72,7 @@ from that parity cannot be formed and is returned as \code{NA}; every lower
 ratio is unaffected. The mean parity counts the women in the open category
 at its lower bound unless \code{open_mean} gives their mean, and is reported as a
 lower bound when it does not. Women whose parity was not stated should be
-left out, or distributed first by the El-Badry correction.
+left out, or distributed first by the El-Badry correction (\code{\link[=el_badry]{el_badry()}}).
 }
 \examples{
 # An illustrative distribution of women aged 45-49 by children ever born

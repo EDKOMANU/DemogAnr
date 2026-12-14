@@ -149,6 +149,18 @@
   fecundity the inputs imply. This is the classic four-index model of
   Bongaarts (1982) and Bongaarts and Potter (1983); later revisions such as
   Stover (1998) need different inputs and are not included.
+* `tempo_adjusted_tfr()` removes from the period TFR the distortion caused
+  by changes in the timing of births, by the method of Bongaarts and Feeney
+  (1998): each birth order's TFR is divided by one minus the annual change
+  in its mean age at birth, taken from the years either side. Without birth
+  order it adjusts all births together, which the documentation notes is
+  cruder.
+* `el_badry()` corrects the proportion childless and the mean number of
+  children ever born for women whose parity was recorded as not stated,
+  many of whom are childless (El-Badry 1961). It fits the line relating the
+  proportion not stated to the proportion childless across age groups,
+  optionally to selected age groups, and attaches the diagnostic plot that
+  shows whether the line fits.
 
   As with the smoothing methods, there is no published numerical example to
   reproduce, so these are checked against what each must satisfy. Known
@@ -163,7 +175,11 @@
   Bongaarts' indices is checked against its formula and is exactly one when
   its determinant is absent; the indices multiply out through TN and TM to
   the predicted TFR; and the total fecundity of a population built from the
-  model is recovered.
+  model is recovered. The tempo adjustment recovers exactly the completed
+  fertility of a population built to postpone (or advance) each birth
+  order at a steady pace, and the El-Badry correction recovers exactly the
+  true proportion childless and mean parity of a census built with the
+  recording error it assumes.
 
 ### Documentation
 

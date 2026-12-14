@@ -74,6 +74,34 @@ round(pd$indices, 3)
 round(pd$shares, 3)
 
 
+## ----tempo------------------------------------------------------------------------------
+ages <- 15:49
+order_rates <- function(year, quantum, mean_age, r) {
+  shape <- dnorm(ages + 0.5, mean_age + r * (year - 2015), 4.5)
+  quantum * (1 - r) * shape / sum(shape)
+}
+postponing <- do.call(rbind, lapply(2015:2020, function(y) rbind(
+  data.frame(year = y, order = 1, age = ages,
+             asfr = order_rates(y, 1.0, 26, 0.3)),
+  data.frame(year = y, order = 2, age = ages,
+             asfr = order_rates(y, 0.8, 29, 0.2)))))
+tp <- tempo_adjusted_tfr(postponing, year = "year", age = "age",
+                         asfr = "asfr", order = "order", graph = FALSE)
+round(tp$summary, 3)
+
+
+## ----elbadry----------------------------------------------------------------------------
+cen <- data.frame(
+  age        = c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"),
+  women      = c(52000, 47000, 43000, 38000, 33000, 28000, 24000),
+  childless  = c(33150, 13560, 4370, 1900, 1120, 830, 650),
+  not_stated = c(9800, 4600, 2100, 1450, 1100, 900, 760),
+  ceb        = c(9100, 46000, 99000, 125000, 135000, 128000, 118000)
+)
+el_badry(cen, age = "age", women = "women", childless = "childless",
+         not_stated = "not_stated", ceb = "ceb", graph = FALSE)
+
+
 ## ----lt---------------------------------------------------------------------------------
 lt <- lifetable(gphc2010, age = "Age", pop = "Pop", Dx = "Deaths",
                 graph = FALSE)

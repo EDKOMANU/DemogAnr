@@ -6,6 +6,6 @@ utils::globalVariables(c(
   "count", "x", "y", "sign", "used",
   # age smoothing and graduation plots
   "series", "xend",
-  # proximate determinants plot
-  "note"
+  # proximate determinants and El-Badry plots
+  "note", "label"
 ))

@@ -178,7 +178,7 @@ plot.dem_childbearing <- function(x, ...) {
 #' ratio is unaffected. The mean parity counts the women in the open category
 #' at its lower bound unless `open_mean` gives their mean, and is reported as a
 #' lower bound when it does not. Women whose parity was not stated should be
-#' left out, or distributed first by the El-Badry correction.
+#' left out, or distributed first by the El-Badry correction ([el_badry()]).
 #'
 #' @param data A data frame in long form: one row per parity (and per group,
 #'   if `group` is given).
