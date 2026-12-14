@@ -195,7 +195,7 @@
 #' graduate(s$table, "age", "smoothed", graph = FALSE)
 #'
 #' @references
-#' Sprague, T. B. (1880). Explanation of a new formula for interpolation. \emph{Journal of the Institute of Actuaries}, 22(4), 270-285.
+#' Sprague, T. B. (1880). Explanation of a new formula for interpolation. \emph{Journal of the Institute of Actuaries}, 22(4), 270-285. \doi{10.1017/S2046167400048242}
 #'
 #' Beers, H. S. (1945). Modified-interpolation formulas that minimize fourth differences. \emph{Record of the American Institute of Actuaries}, 34(69).
 #'

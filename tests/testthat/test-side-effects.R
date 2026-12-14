@@ -41,7 +41,9 @@ test_that("every print() method leaves the graphics device alone", {
     parity_progression(data.frame(p = 0:4, w = c(10, 20, 30, 20, 10)),
                        "p", "w"),
     age_structure(aggregate(Population ~ Age, data = ghpop2021, FUN = sum),
-                  "Age", "Population")
+                  "Age", "Population"),
+    proximate_determinants(tfr = 4.1, tmfr = 6.3, contraception = 0.3,
+                           effectiveness = 0.85, breastfeeding = 18)
   )
   before <- length(grDevices::dev.list())
   for (o in objs) invisible(capture.output(print(o)))

@@ -138,6 +138,17 @@
 * `age_structure()` gives the mean and median age of a population and the
   youth, old-age and total dependency ratios, from single years or age
   groups.
+* `proximate_determinants()` applies Bongaarts' model, TFR = Cm Cc Ca Ci TF,
+  to measure how far marriage, contraception, induced abortion and
+  postpartum infecundability each hold fertility below the total fecundity
+  rate. The marriage index comes from an age schedule of fertility and
+  proportions married, or from the TFR and TMFR; postpartum infecundability
+  from its measured duration, or estimated from the duration of
+  breastfeeding. It reports the intermediate levels TN and TM, each index's
+  share of the reduction from TF, and, against an observed TFR, the total
+  fecundity the inputs imply. This is the classic four-index model of
+  Bongaarts (1982) and Bongaarts and Potter (1983); later revisions such as
+  Stover (1998) need different inputs and are not included.
 
   As with the smoothing methods, there is no published numerical example to
   reproduce, so these are checked against what each must satisfy. Known
@@ -148,7 +159,11 @@
   `reproduction()` computes independently when survival is flat. Coale's
   indices satisfy If = Ig Im + Ih (1 - Im) exactly, and a married Hutterite
   population scores one. The child-woman and dependency ratios are the same
-  whether the ages are single years or five-year groups.
+  whether the ages are single years or five-year groups. Each of
+  Bongaarts' indices is checked against its formula and is exactly one when
+  its determinant is absent; the indices multiply out through TN and TM to
+  the predicted TFR; and the total fecundity of a population built from the
+  model is recovered.
 
 ### Documentation
 

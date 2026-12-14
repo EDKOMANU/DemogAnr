@@ -67,7 +67,7 @@ dem.fert(bangladesh, type = "all", age_col = "age",
 | Indirect estimation | `chm_brass()` (Brass–Trussell), `orphanhood()` (Brass), `pf_ratio()` (Brass P/F) |
 | Registration completeness | `ggb()`, `seg()`, `ggb_seg()` |
 | Reproduction | `reproduction()`, `stable_population()` |
-| Fertility timing and structure | `childbearing_age()`, `parity_progression()`, `child_woman_ratio()`, `coale_indices()` |
+| Fertility timing and structure | `childbearing_age()`, `parity_progression()`, `child_woman_ratio()`, `coale_indices()`, `proximate_determinants()` (Bongaarts) |
 | Age structure | `age_structure()` (mean and median age, dependency ratios) |
 | Data quality | `whipple()`, `myers()`, `age_ratio()`, `sex_ratio()`, `un_age_sex_accuracy()` |
 | Smoothing and graduation | `smooth_ages()` (Carrier-Farrag, Karup-King-Newton, Arriaga light and strong, UN), `smooth_single_ages()`, `graduate()` (Sprague, Beers, Karup-King) |

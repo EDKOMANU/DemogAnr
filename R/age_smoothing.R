@@ -247,7 +247,7 @@
 #'
 #' Arriaga, E. E. (1968). \emph{New Life Tables for Latin American Populations in the Nineteenth and Twentieth Centuries}. Population Monograph Series No. 3. Berkeley: University of California.
 #'
-#' Carrier, N. H., & Farrag, A. M. (1959). The reduction of errors in census populations for statistically underdeveloped countries. \emph{Population Studies}, 12(3), 240-285.
+#' Carrier, N. H., & Farrag, A. M. (1959). The reduction of errors in census populations for statistically underdeveloped countries. \emph{Population Studies}, 12(3), 240-285. \doi{10.1080/00324728.1959.10405023}
 #'
 #' United Nations (1956). \emph{Manual III: Methods for Population Projections by Sex and Age}. Population Studies No. 25. New York: United Nations.
 #'

@@ -357,3 +357,26 @@ pyramid <- function(data, age_col, sex_col, count_col,
          colour = NULL, title = "Parity progression ratios") +
     .dem_theme()
 }
+
+# Proximate determinants: the fertility levels from total fecundity down to
+# the TFR, each step labelled with the index that takes fertility to it.
+.plot_proximate <- function(levels, indices) {
+  lab <- c("Total fecundity\nTF", "Natural marital\nTN",
+           "Marital\nTM", "Predicted\nTFR")
+  d <- data.frame(x = factor(lab, levels = lab), y = unname(levels))
+  steps <- c(sprintf("x Ci %.2f", indices[["Ci"]]),
+             sprintf("x Cc Ca %.2f", indices[["Cc"]] * indices[["Ca"]]),
+             sprintf("x Cm %.2f", indices[["Cm"]]))
+  d$note <- c(sprintf("%.2f", d$y[1]),
+              sprintf("%.2f\n(%s)", d$y[-1], steps))
+  ggplot(d, aes(x = x, y = y)) +
+    geom_col(fill = .dem_male, width = 0.6) +
+    ggplot2::geom_text(aes(label = note), vjust = -0.3, size = 3.3,
+                       lineheight = 0.9) +
+    scale_y_continuous(limits = c(0, max(d$y) * 1.18),
+                       expand = expansion(mult = c(0, 0))) +
+    labs(x = NULL, y = "Births per woman",
+         title = "Proximate determinants of fertility",
+         subtitle = "each bar is the one before it times the index shown") +
+    .dem_theme()
+}

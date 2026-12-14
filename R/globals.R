@@ -5,5 +5,7 @@ utils::globalVariables(c(
   "contribution", "digit", "deviation", "percent", "ratio", "sex",
   "count", "x", "y", "sign", "used",
   # age smoothing and graduation plots
-  "series", "xend"
+  "series", "xend",
+  # proximate determinants plot
+  "note"
 ))

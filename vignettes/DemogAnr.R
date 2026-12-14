@@ -60,6 +60,20 @@ ci <- coale_indices(pre, age = "age", women = "women", married = "married",
 round(c(If = ci$If, Ig = ci$Ig, Ih = ci$Ih, Im = ci$Im), 3)
 
 
+## ----bongaarts--------------------------------------------------------------------------
+sched <- data.frame(
+  age     = c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"),
+  asfr    = c(0.076, 0.170, 0.195, 0.175, 0.130, 0.060, 0.016),
+  married = c(0.25, 0.60, 0.80, 0.87, 0.88, 0.86, 0.82)
+)
+pd <- proximate_determinants(sched, age = "age", asfr = "asfr",
+                             married = "married", contraception = 0.30,
+                             effectiveness = 0.85, breastfeeding = 18,
+                             graph = FALSE)
+round(pd$indices, 3)
+round(pd$shares, 3)
+
+
 ## ----lt---------------------------------------------------------------------------------
 lt <- lifetable(gphc2010, age = "Age", pop = "Pop", Dx = "Deaths",
                 graph = FALSE)

@@ -139,6 +139,28 @@ round(c(If = ci$If, Ig = ci$Ig, Ih = ci$Ih, Im = ci$Im), 3)
 
 The four are linked by $I_f = I_g I_m + I_h (1 - I_m)$.
 
+`proximate_determinants()` applies Bongaarts' model, in which fertility is
+held below the total fecundity rate of about 15.3 births per woman by
+marriage, contraception, induced abortion and postpartum infecundability,
+so that $TFR = C_m C_c C_a C_i TF$. The inputs here are illustrative:
+
+```{r bongaarts}
+sched <- data.frame(
+  age     = c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"),
+  asfr    = c(0.076, 0.170, 0.195, 0.175, 0.130, 0.060, 0.016),
+  married = c(0.25, 0.60, 0.80, 0.87, 0.88, 0.86, 0.82)
+)
+pd <- proximate_determinants(sched, age = "age", asfr = "asfr",
+                             married = "married", contraception = 0.30,
+                             effectiveness = 0.85, breastfeeding = 18,
+                             graph = FALSE)
+round(pd$indices, 3)
+round(pd$shares, 3)
+```
+
+The shares divide the reduction from total fecundity to the TFR among the
+four determinants.
+
 ## 2. Life tables
 
 `lifetable()` builds a complete or abridged life table from death rates, or from

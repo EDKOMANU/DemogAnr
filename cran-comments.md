@@ -32,7 +32,8 @@ smoothing of age distributions affected by misreporting (`smooth_ages()`,
 `smooth_single_ages()`) and their graduation into single years of age
 (`graduate()`). Further fertility measures cover the timing of childbearing
 (`childbearing_age()`), parity progression (`parity_progression()`), the
-child-woman ratio and Coale's indices, and `age_structure()` summarises an age
+child-woman ratio, Coale's indices and Bongaarts' proximate determinants
+(`proximate_determinants()`), and `age_structure()` summarises an age
 distribution by its mean and median age and dependency ratios.
 Where a method has a published worked example the test suite reproduces it,
 including from United Nations *Manual X*, Preston, Heuveline and Guillot

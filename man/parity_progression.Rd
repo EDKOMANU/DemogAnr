@@ -93,7 +93,7 @@ parity_progression(two, "parity", "women", group = "age", graph = FALSE)
 \references{
 Henry, L. (1953). \emph{Fécondité des mariages: nouvelle méthode de mesure}. Travaux et Documents, Cahier 16. Paris: INED.
 
-Feeney, G. (1983). Population dynamics based on birth intervals and parity progression. \emph{Population Studies}, 37(1), 75-89.
+Feeney, G. (1983). Population dynamics based on birth intervals and parity progression. \emph{Population Studies}, 37(1), 75-89. \doi{10.1080/00324728.1983.10405925}
 
 Preston, S. H., Heuveline, P., & Guillot, M. (2001). \emph{Demography: Measuring and Modeling Population Processes}. Oxford: Blackwell. (Chapter 5.)
 }
