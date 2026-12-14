@@ -1,5 +1,5 @@
 # Runs R CMD check on the three platforms CRAN builds for, plus R-devel and
-# the oldest R the package claims to support (DESCRIPTION: R >= 4.1).
+# the oldest R the package claims to support (DESCRIPTION: R >= 4.2).
 on:
   push:
     branches: [main, master]
@@ -25,7 +25,7 @@ jobs:
           - {os: ubuntu-latest,  r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,  r: 'release'}
           - {os: ubuntu-latest,  r: 'oldrel-1'}
-          - {os: ubuntu-latest,  r: '4.1'}
+          - {os: ubuntu-latest,  r: '4.2'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}

@@ -60,6 +60,9 @@ values rather than redefined, so that no existing result changes silently.
 
 ### Other notes
 
+* The minimum R version is raised from 4.1 to 4.2. The package imports
+  ggplot2, whose current release depends on S7, which requires R 4.2.
+
 * `print()` methods no longer draw the attached figure. Figures are returned
   by `plot()`, so nothing is written to the user's working directory and no
   graphics device is opened as a side effect.

@@ -1,5 +1,11 @@
 # DemogAnr 0.3.0
 
+## Requirements
+
+* DemogAnr now requires R 4.2 or later, up from 4.1. The package imports
+  ggplot2, whose current release depends on S7, and S7 requires R 4.2; on
+  R 4.1 the current ggplot2 can no longer be installed.
+
 ## New features
 
 ### Model life tables and the completion of indirect estimates
@@ -74,7 +80,7 @@
 
 * A `README`, and a GitHub Actions `R-CMD-check` workflow covering macOS,
   Windows, and Linux on R-devel, release, oldrel and the declared minimum
-  R 4.1.
+  R 4.2.
 
 ### Smoothing and graduation of age distributions
 
