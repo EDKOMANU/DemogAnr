@@ -1,5 +1,11 @@
 # DemogAnr 0.3.0
 
+## Requirements
+
+* DemogAnr now requires R 4.2 or later, up from 4.1. The package imports
+  ggplot2, whose current release depends on S7, and S7 requires R 4.2; on
+  R 4.1 the current ggplot2 can no longer be installed.
+
 ## New features
 
 ### Model life tables and the completion of indirect estimates
@@ -74,7 +80,117 @@
 
 * A `README`, and a GitHub Actions `R-CMD-check` workflow covering macOS,
   Windows, and Linux on R-devel, release, oldrel and the declared minimum
-  R 4.1.
+  R 4.2.
+
+### Smoothing and graduation of age distributions
+
+* `smooth_ages()` corrects a five-year age distribution for age misreporting
+  with the five formulas of the U.S. Census Bureau's AGESMTH workbook:
+  Carrier-Farrag, Karup-King-Newton, Arriaga, Arriaga's strong smoothing, and
+  the United Nations formula. `offset = 5` pairs the groups as 5-14, 15-24,
+  ..., as the ARRSM5 workbook does, which keeps both sides of an age ending in
+  0 in the same ten-year group; `lower` and `upper` confine smoothing to the
+  ages that need it. The result reports the age ratios before and after, and
+  the age ratio score that summarises them.
+* `smooth_single_ages()` removes digit preference from single years of age
+  with the weighted moving average of the POP1SM workbook, narrowing the
+  window at the ends of the age range by the same rules as POP1SM's trimmed
+  weights. On the bundled Ghana 2021 males it brings Whipple's index from 115
+  to 100.
+* `graduate()` splits five-year groups into single years with the Sprague,
+  Beers ordinary, Beers modified or Karup-King multipliers, carrying an
+  open-ended group through, and reports how closely the single years add back
+  to each group.
+
+  These methods have no published numerical worked example to reproduce, so
+  they are validated by what each formula provably does. Every multiplier
+  table satisfies the identities that define it (each row sums to one fifth,
+  and the population is handed out exactly once), which a single wrong digit
+  would break. Sprague and Beers ordinary reproduce any cubic exactly, Beers
+  modified any quadratic, and Karup-King a straight line. Each smoothing
+  formula leaves its own family of distributions unchanged: Carrier-Farrag a
+  geometric decline, Karup-King-Newton a quadratic, Arriaga a straight line,
+  the United Nations formula a cubic. Given a population with known
+  misreporting, Carrier-Farrag recovers it exactly, and pairing from age 5
+  recovers misreporting across ages ending in 0 to within 1 per cent where the
+  usual pairing leaves 4 per cent. The POP1SM default and alternative weight
+  tables are reproduced to the published digits.
+
+### Fertility and age structure
+
+* `childbearing_age()` gives the mean, median and standard deviation of the
+  age at childbearing from an age-specific fertility schedule (or from births
+  and women). Births are spread evenly within each age group, consistently
+  for all three: the median is interpolated on that basis, and the standard
+  deviation includes the spread within groups that a midpoint-only formula
+  leaves out. Given first-birth rates it gives the mean and median age at
+  first birth.
+* `parity_progression()` computes parity progression ratios from the
+  distribution of women by children ever born, for one group of women or
+  several, together with the mean parity and the proportion childless. An
+  open top parity such as "10+" is handled: the ratios below it are
+  unaffected, and the mean parity is reported as a lower bound unless the
+  mean of the open category is supplied.
+* `child_woman_ratio()` computes children aged 0-4 per 1,000 women aged
+  15-49, from single years or age groups.
+* `coale_indices()` computes the Princeton indices If, Ig, Ih and Im against
+  the Hutterite marital fertility schedule, or a schedule supplied.
+* `age_structure()` gives the mean and median age of a population and the
+  youth, old-age and total dependency ratios, from single years or age
+  groups.
+* `proximate_determinants()` applies Bongaarts' model, TFR = Cm Cc Ca Ci TF,
+  to measure how far marriage, contraception, induced abortion and
+  postpartum infecundability each hold fertility below the total fecundity
+  rate. The marriage index comes from an age schedule of fertility and
+  proportions married, or from the TFR and TMFR; postpartum infecundability
+  from its measured duration, or estimated from the duration of
+  breastfeeding. It reports the intermediate levels TN and TM, each index's
+  share of the reduction from TF, and, against an observed TFR, the total
+  fecundity the inputs imply. This is the classic four-index model of
+  Bongaarts (1982) and Bongaarts and Potter (1983); later revisions such as
+  Stover (1998) need different inputs and are not included.
+* `tempo_adjusted_tfr()` removes from the period TFR the distortion caused
+  by changes in the timing of births, by the method of Bongaarts and Feeney
+  (1998): each birth order's TFR is divided by one minus the annual change
+  in its mean age at birth, taken from the years either side. Without birth
+  order it adjusts all births together, which the documentation notes is
+  cruder.
+* `el_badry()` corrects the proportion childless and the mean number of
+  children ever born for women whose parity was recorded as not stated,
+  many of whom are childless (El-Badry 1961). It fits the line relating the
+  proportion not stated to the proportion childless across age groups,
+  optionally to selected age groups, and attaches the diagnostic plot that
+  shows whether the line fits.
+* `rele()` estimates the GRR and TFR from the child-woman ratio by Rele's
+  stable-population method, allowing for the children who died. Rather than
+  interpolating Rele's 1967 table of coefficients, it solves exactly for the
+  GRR whose stable population, under the female life table given (or a
+  model life table at a chosen e0), reproduces the observed ratio; the
+  straight line his table records is returned alongside for that life
+  table. The ratios of children 5-9 to women 20-54 and 10-14 to 25-59 give
+  fertility 5-10 and 10-15 years before the census. On Ghana's 2021 census
+  the three give TFRs of 3.3, 3.8 and 4.0, a decline towards the census.
+
+  As with the smoothing methods, there is no published numerical example to
+  reproduce, so these are checked against what each must satisfy. Known
+  progression ratios are recovered exactly from a constructed cohort, and the
+  ratios multiply out to the mean parity; closing the distribution at an open
+  parity leaves every lower ratio unchanged. The timing measures agree with
+  numerical integration of the schedule, and the mean age agrees with the one
+  `reproduction()` computes independently when survival is flat. Coale's
+  indices satisfy If = Ig Im + Ih (1 - Im) exactly, and a married Hutterite
+  population scores one. The child-woman and dependency ratios are the same
+  whether the ages are single years or five-year groups. Each of
+  Bongaarts' indices is checked against its formula and is exactly one when
+  its determinant is absent; the indices multiply out through TN and TM to
+  the predicted TFR; and the total fecundity of a population built from the
+  model is recovered. The tempo adjustment recovers exactly the completed
+  fertility of a population built to postpone (or advance) each birth
+  order at a steady pace, and the El-Badry correction recovers exactly the
+  true proportion childless and mean parity of a census built with the
+  recording error it assumes. `rele()` recovers exactly the GRR, and the
+  growth rate, of a stable population built by `stable_population()`,
+  which solves Lotka's equation by a different method.
 
 ### Documentation
 
@@ -83,7 +199,10 @@
   `model_lifetable()`, the Brass relational alternative through
   `brass_logit(complete = TRUE)` and `brass_lifetable()`, adult mortality from
   `orphanhood()`, and a section on assessing the completeness of death
-  registration with `ggb()`, `seg()` and `ggb_seg()`.
+  registration with `ggb()`, `seg()` and `ggb_seg()`. Its data-quality
+  section now takes an age distribution from diagnosis through smoothing to
+  single years of age, and the timing and structure of fertility and the
+  summary of age structure have their own examples.
 
 ## Renamed, with the old names kept working
 

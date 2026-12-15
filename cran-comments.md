@@ -26,8 +26,17 @@ It also adds the Coale-Demeny and United Nations model life table systems
 (`model_lifetable()`, with the rates shipped as the `model_lt` dataset), a
 life table generated from Brass relational logit parameters
 (`brass_lifetable()`), and the three death distribution methods for estimating
-the completeness of death registration (`ggb()`, `seg()`, `ggb_seg()`), and
-indirect adult mortality from maternal orphanhood (`orphanhood()`).
+the completeness of death registration (`ggb()`, `seg()`, `ggb_seg()`),
+indirect adult mortality from maternal orphanhood (`orphanhood()`), and the
+smoothing of age distributions affected by misreporting (`smooth_ages()`,
+`smooth_single_ages()`) and their graduation into single years of age
+(`graduate()`). Further fertility measures cover the timing of childbearing
+(`childbearing_age()`), parity progression (`parity_progression()`), the
+child-woman ratio, Coale's indices, Bongaarts' proximate determinants
+(`proximate_determinants()`), the tempo-adjusted TFR (`tempo_adjusted_tfr()`)
+the El-Badry correction for parity not stated (`el_badry()`) and Rele's
+method for fertility from the child-woman ratio (`rele()`), and `age_structure()` summarises an age
+distribution by its mean and median age and dependency ratios.
 Where a method has a published worked example the test suite reproduces it,
 including from United Nations *Manual X*, Preston, Heuveline and Guillot
 (2001), and Kpedekpo (1982).
@@ -53,6 +62,9 @@ unaffected:
 values rather than redefined, so that no existing result changes silently.
 
 ### Other notes
+
+* The minimum R version is raised from 4.1 to 4.2. The package imports
+  ggplot2, whose current release depends on S7, which requires R 4.2.
 
 * `print()` methods no longer draw the attached figure. Figures are returned
   by `plot()`, so nothing is written to the user's working directory and no

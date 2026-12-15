@@ -16,10 +16,14 @@
 }
 
 # Anchor a non-negative value axis at 0 (no padding below), with a little
-# headroom above.
-.y_from_zero <- function() {
-  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05)))
+# headroom above. Pass labels = .comma for counts, which ggplot2 would
+# otherwise label in scientific notation.
+.y_from_zero <- function(labels = ggplot2::waiver()) {
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05)),
+                     labels = labels)
 }
+
+.comma <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 
 # Order an age vector for plotting: numeric ages by value, "0-4"-style labels
 # by their leading number.
@@ -254,5 +258,185 @@ pyramid <- function(data, age_col, sex_col, count_col,
          y = "l(25+n) / l(25)",
          title = "Adult female survivorship from maternal orphanhood",
          subtitle = "each point is one age group of respondents") +
+    .dem_theme()
+}
+
+
+# Age smoothing: the reported and smoothed distributions by age group, as in
+# the PAS figures. The open-ended group is left out: it is not smoothed, and
+# its size would flatten the closed groups.
+.plot_age_smooth <- function(tbl, name) {
+  lv <- tbl$interval
+  d <- rbind(
+    data.frame(age = factor(lv, levels = lv), value = tbl$reported,
+               series = "Reported"),
+    data.frame(age = factor(lv, levels = lv), value = tbl$smoothed,
+               series = "Smoothed"))
+  ggplot(d, aes(x = age, y = value, colour = series, group = series)) +
+    geom_line() +
+    geom_point(size = 1.8) +
+    scale_colour_manual(values = c(Reported = "grey55", Smoothed = .dem_male)) +
+    .y_from_zero(labels = .comma) +
+    labs(x = "Age group", y = "Population", colour = NULL,
+         title = "Reported and smoothed age distribution",
+         subtitle = paste(name, "method")) +
+    .dem_theme() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+}
+
+.plot_age_smooth_single <- function(tbl) {
+  d <- rbind(
+    data.frame(age = tbl$age, value = tbl$reported, series = "Reported"),
+    data.frame(age = tbl$age, value = tbl$smoothed, series = "Smoothed"))
+  ggplot(d, aes(x = age, y = value, colour = series)) +
+    geom_line() +
+    scale_colour_manual(values = c(Reported = "grey60", Smoothed = .dem_male)) +
+    .y_from_zero(labels = .comma) +
+    labs(x = "Age", y = "Population", colour = NULL,
+         title = "Reported and smoothed population by single year of age") +
+    .dem_theme()
+}
+
+# Graduation: the single years against the reported group average. A single
+# year of age a covers [a, a + 1), so it is drawn at its midpoint, and each
+# group's average as a step across its five years.
+.plot_graduation <- function(tbl, groups, name) {
+  steps <- data.frame(x = groups$age, xend = groups$age + 5,
+                      y = groups$reported / 5)
+  pts <- data.frame(x = tbl$age + 0.5, y = tbl$population)
+  ggplot() +
+    ggplot2::geom_segment(data = steps,
+                          aes(x = x, xend = xend, y = y, yend = y),
+                          colour = "grey60", linewidth = 0.8) +
+    geom_line(data = pts, aes(x = x, y = y), colour = .dem_male) +
+    geom_point(data = pts, aes(x = x, y = y), colour = .dem_male, size = 1) +
+    .y_from_zero(labels = .comma) +
+    labs(x = "Age", y = "Population per single year of age",
+         title = paste("Graduation into single years:", name, "multipliers"),
+         subtitle = "line: single years; grey steps: reported group divided by 5") +
+    .dem_theme()
+}
+
+
+# Timing of childbearing: the schedule, with its mean and median marked.
+.plot_childbearing <- function(tbl, mean_age, median_age) {
+  d <- data.frame(x = tbl$age + tbl$n / 2, y = tbl$asfr)
+  marks <- data.frame(x = c(mean_age, median_age),
+                      series = c("Mean", "Median"))
+  ggplot(d, aes(x = x, y = y)) +
+    geom_line(colour = .dem_male) +
+    geom_point(colour = .dem_male) +
+    ggplot2::geom_vline(data = marks,
+                        aes(xintercept = x, linetype = series),
+                        colour = "grey35") +
+    ggplot2::scale_linetype_manual(values = c(Mean = "solid",
+                                              Median = "dashed")) +
+    .y_from_zero() +
+    labs(x = "Age of mother", y = "Births per woman per year",
+         linetype = NULL, title = "Age-specific fertility",
+         subtitle = sprintf("mean age at childbearing %.1f, median %.1f",
+                            mean_age, median_age)) +
+    .dem_theme()
+}
+
+# Parity progression: the ratio from each parity to the next, one line per
+# group of women.
+.plot_ppr <- function(tbl) {
+  tbl <- tbl[!is.na(tbl$ppr), ]
+  grp <- if (is.null(tbl$group)) rep("All women", nrow(tbl)) else tbl$group
+  d <- data.frame(x = tbl$parity, y = tbl$ppr, series = grp)
+  p <- ggplot(d, aes(x = x, y = y, colour = series, group = series)) +
+    geom_line() +
+    geom_point(size = 1.8)
+  if (length(unique(grp)) == 1) {
+    p <- p + scale_colour_manual(values = .dem_male, guide = "none")
+  }
+  p + scale_y_continuous(limits = c(0, 1), expand = expansion(mult = c(0, 0.02))) +
+    ggplot2::scale_x_continuous(breaks = unique(d$x)) +
+    labs(x = "From parity", y = "Proportion going on to the next birth",
+         colour = NULL, title = "Parity progression ratios") +
+    .dem_theme()
+}
+
+# Proximate determinants: the fertility levels from total fecundity down to
+# the TFR, each step labelled with the index that takes fertility to it.
+.plot_proximate <- function(levels, indices) {
+  lab <- c("Total fecundity\nTF", "Natural marital\nTN",
+           "Marital\nTM", "Predicted\nTFR")
+  d <- data.frame(x = factor(lab, levels = lab), y = unname(levels))
+  steps <- c(sprintf("x Ci %.2f", indices[["Ci"]]),
+             sprintf("x Cc Ca %.2f", indices[["Cc"]] * indices[["Ca"]]),
+             sprintf("x Cm %.2f", indices[["Cm"]]))
+  d$note <- c(sprintf("%.2f", d$y[1]),
+              sprintf("%.2f\n(%s)", d$y[-1], steps))
+  ggplot(d, aes(x = x, y = y)) +
+    geom_col(fill = .dem_male, width = 0.6) +
+    ggplot2::geom_text(aes(label = note), vjust = -0.3, size = 3.3,
+                       lineheight = 0.9) +
+    scale_y_continuous(limits = c(0, max(d$y) * 1.18),
+                       expand = expansion(mult = c(0, 0))) +
+    labs(x = NULL, y = "Births per woman",
+         title = "Proximate determinants of fertility",
+         subtitle = "each bar is the one before it times the index shown") +
+    .dem_theme()
+}
+
+# Tempo adjustment: the observed TFR and the TFR with the timing distortion
+# removed, by year.
+.plot_tempo <- function(summ) {
+  d <- rbind(data.frame(x = summ$year, y = summ$TFR, series = "Observed TFR"),
+             data.frame(x = summ$year, y = summ$adjusted,
+                        series = "Tempo-adjusted TFR"))
+  d <- d[!is.na(d$y), ]
+  ggplot(d, aes(x = x, y = y, colour = series)) +
+    geom_line() +
+    geom_point(size = 1.8) +
+    scale_colour_manual(values = c(`Observed TFR` = "grey55",
+                                   `Tempo-adjusted TFR` = .dem_male)) +
+    .y_from_zero() +
+    labs(x = "Year", y = "Births per woman", colour = NULL,
+         title = "Observed and tempo-adjusted total fertility") +
+    .dem_theme()
+}
+
+# El-Badry diagnostic: the proportion not stated against the proportion
+# childless, with the fitted line. The correction rests on the points lying
+# on it.
+.plot_el_badry <- function(tbl, alpha, beta) {
+  d <- data.frame(x = tbl$Z, y = tbl$NS, label = tbl$label,
+                  used = ifelse(tbl$used, "fitted", "excluded"))
+  guide <- if (all(tbl$used)) "none" else "legend"
+  ggplot(d, aes(x = x, y = y)) +
+    ggplot2::geom_abline(intercept = alpha, slope = beta, colour = .dem_male,
+                         linewidth = 0.6) +
+    geom_point(aes(colour = used), size = 2) +
+    ggplot2::geom_text(aes(label = label), vjust = -0.8, size = 3,
+                       colour = "grey30") +
+    scale_colour_manual(values = c(fitted = .dem_male, excluded = "grey65"),
+                        guide = guide) +
+    labs(x = "Proportion reported childless, Z",
+         y = "Proportion with parity not stated, NS", colour = NULL,
+         title = "El-Badry correction",
+         subtitle = sprintf("NS = %.4f + %.4f Z", alpha, beta)) +
+    .dem_theme()
+}
+
+# Rele: the GRR of stable populations against their child-woman ratio, nearly
+# a straight line, with the observed ratio and its estimate marked.
+.plot_rele <- function(res) {
+  d <- data.frame(x = res$curve$ratio * res$per, y = res$curve$GRR)
+  pt <- data.frame(x = res$observed * res$per, y = res$GRR)
+  ggplot(d, aes(x = x, y = y)) +
+    geom_line(colour = "grey55") +
+    geom_point(colour = "grey55", size = 1.5) +
+    geom_point(data = pt, colour = .dem_male, size = 3) +
+    ggplot2::geom_vline(xintercept = pt$x, linetype = 2, colour = .dem_male) +
+    labs(x = sprintf("Children %g-%g per %s women %g-%g", res$children[1],
+                     res$children[2], format(res$per, big.mark = ","),
+                     res$women[1], res$women[2]),
+         y = "Gross reproduction rate",
+         title = "Rele's method",
+         subtitle = sprintf("stable populations at female e0 = %.1f; estimate GRR %.2f, TFR %.2f",
+                            res$e0, res$GRR, res$TFR)) +
     .dem_theme()
 }
